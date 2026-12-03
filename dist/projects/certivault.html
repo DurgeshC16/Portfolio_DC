@@ -323,12 +323,32 @@
           <!-- TODO(durgesh): reconcile the test counts and fix CI before quoting either (ledger §3.4, Q-8). Tamper-detection and latency figures stay off the site until the paper is public. -->
         </div>
         <div class="case-ch__body case-sub">
+          <h3 class="case-h3">What the verifier sees</h3>
+          <p class="t-small">These two screen captures show the public verifier’s response. The word and symbol identify the outcome independently of colour.</p>
+          <div class="verdict-captures">
+            <figure>
+              <picture>
+                <source media="(max-width: 600px)" srcset="../assets/certivault/valid-compact.webp" width="384" height="333">
+                <img src="../assets/certivault/valid-wide.webp" width="778" height="355" loading="lazy" decoding="async" alt="The verifier displays a check mark, VALID and “Authentic certificate”.">
+              </picture>
+              <figcaption>Valid · Integrity, authenticity, expiry and status checks passed.</figcaption>
+            </figure>
+            <figure>
+              <picture>
+                <source media="(max-width: 600px)" srcset="../assets/certivault/revoked-compact.webp" width="384" height="333">
+                <img src="../assets/certivault/revoked-wide.webp" width="778" height="355" loading="lazy" decoding="async" alt="The verifier displays a barred circle, REVOKED and “Certificate revoked”.">
+              </picture>
+              <figcaption>Revoked · The issuing institution has withdrawn the certificate.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="case-ch__body case-sub">
           <h3 class="case-h3">Limitations</h3>
           <ul class="case-list">
             <li>A single operator runs the system.</li>
             <li>Key pinning is trust-on-first-use.</li>
             <li>A signature proves who issued a certificate, not that its content is true.</li>
-            <li>There is no public demo yet, and no screenshots on this page.<!-- TODO(durgesh): capture the verify page with VALID, TAMPERED and REVOKED seals from the fictional seeded dataset (ledger Q-8). --></li>
+            <li>The verifier is available in the source repository. A hosted demonstration is pending.</li>
           </ul>
         </div>
       </section>

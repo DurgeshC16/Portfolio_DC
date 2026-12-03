@@ -522,3 +522,8 @@ html.js .case-walk__static { display: none; }
 @media (max-width: 759px) { .case-num { white-space: normal; } }
 .case-table--eval tbody th { width: 20%; }
 .case-table--eval td:last-child { color: var(--fg-2); font-size: var(--t-caption); font-family: var(--f-mono); line-height: var(--lh-caption); }
+
+.verdict-captures { display: grid; gap: var(--s-5); margin-top: var(--s-4); }
+.verdict-captures img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.verdict-captures figcaption { margin-top: var(--s-2); font: 400 var(--t-small)/var(--lh-small) var(--f-sans); color: var(--fg-2); }
+@media (min-width: 900px) { .verdict-captures { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
