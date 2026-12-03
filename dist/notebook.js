@@ -74,20 +74,23 @@
 
   function drawMeasurements() {
     const [order, size, metric] = controls.trees.map((field) => field.value);
-    const timing = metric === 'time';
+    const search = metric === 'search';
+    const timing = metric !== 'height';
+    const readingLabel = search ? 'Search batch time in milliseconds' : timing ? 'Insertion batch time in milliseconds' : 'Final height in levels';
     const runs = treeBenchmarks.records.filter(
       (run) => run.workload === orders[order] && run.size === Number(size),
     );
     // The axis for each metric stays fixed across workloads and sizes.
-    const minPower = timing ? -2 : 0;
+    const minPower = timing ? -3 : 0;
     const maxPower = timing ? 1 : 4;
     const fractionOf = (value) => (Math.log10(value) - minPower) / (maxPower - minPower);
     const format = (value) => (timing ? value.toFixed(4) : numberFormat.format(value));
-    const valueOf = (run) => (timing ? run.batchMs : run.height);
+    const field = search ? 'searchMs' : timing ? 'batchMs' : 'height';
+    const valueOf = (run) => run[field];
 
     // The highlighted datum: the quickest batch for time, the tallest tree for height.
     const datum = timing
-      ? runs.reduce((best, run) => (run.batchMs < best.batchMs ? run : best))
+      ? runs.reduce((best, run) => (valueOf(run) < valueOf(best) ? run : best))
       : runs.reduce((best, run) => (run.height > best.height ? run : best));
 
     plotRows.forEach((row, index) => {
@@ -123,7 +126,7 @@
       }),
     );
     const axis = document.querySelector('.plot-axis');
-    const ticks = timing ? ['0.01', '0.1', '1', '10'] : ['1', '10', '100', '1,000', '10,000'];
+    const ticks = timing ? ['0.001', '0.01', '0.1', '1', '10'] : ['1', '10', '100', '1,000', '10,000'];
     axis.replaceChildren(
       ...ticks.map((tick) => {
         const span = document.createElement('span');
@@ -135,20 +138,26 @@
     plot.style.setProperty('--interval', 100 / (ticks.length - 1) + '%');
     plot.dataset.metric = metric;
     byId('plot-caption').textContent =
-      (timing ? 'Batch time in milliseconds' : 'Final height in levels') + ' · Logarithmic scale';
+      readingLabel + ' · Logarithmic scale';
 
     const batch = numberFormat.format(size) + ' ' + order + ' insertions';
     const [avl, redBlack, splay] = runs;
     let reading;
-    if (timing) {
-      const quickest = runs.reduce((best, run) => (run.batchMs < best.batchMs ? run : best));
+    if (search) {
+      const lookups = numberFormat.format(size) + ' ' + order + ' lookups';
+      const rotations = numberFormat.format(splay.searchRotations);
+      const perLookup = (splay.searchRotations / Number(size)).toFixed(2);
+      reading = 'For ' + lookups + ', ' + datum.tree + ' recorded the shortest search batch at ' +
+        datum.searchMs.toFixed(4) + ' ms. Splay made ' + rotations + ' rotations (' + perLookup +
+        ' per lookup). AVL and red-black made none during these searches.';
+    } else if (timing) {
       reading =
         'For ' +
         batch +
         ', ' +
-        quickest.tree +
+        datum.tree +
         ' recorded the shortest batch time at ' +
-        quickest.batchMs.toFixed(4) +
+        datum.batchMs.toFixed(4) +
         ' ms. Each timing comes from a single run.';
     } else if (order === 'random') {
       reading =
@@ -175,7 +184,7 @@
     const tableCaption = document.querySelector('[data-trees-table-caption]');
     if (tableCaption) {
       tableCaption.textContent =
-        (timing ? 'Batch time in milliseconds, ' : 'Final height in levels, ') + order + ' keys';
+        readingLabel + ', ' + order + ' keys';
       document.querySelectorAll('[data-size-col]').forEach((th) =>
         th.classList.toggle('is-current', th.dataset.sizeCol === size),
       );

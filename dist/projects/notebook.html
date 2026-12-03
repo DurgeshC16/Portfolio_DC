@@ -209,7 +209,7 @@
             <header class="nb-entry__head">
               <p class="nb-entry__meta label"><span>Entry 02</span><span>C++17 benchmark</span></p>
               <h2 class="nb-entry__title" id="trees-title">How tall does a <em>tree grow?</em></h2>
-              <p class="nb-entry__dek">My C++ benchmark feeds the same sequence of keys to an AVL tree, a red-black tree and a splay tree. Change the insertion order to see which trees keep their depth, then compare how long each batch took.</p>
+              <p class="nb-entry__dek">My C++ benchmark feeds the same sequence of keys to an AVL tree, a red-black tree and a splay tree. Compare tree height, the time to build each tree and the time to find the same keys again. Each successful splay lookup can change the shape of the next search.</p>
               <div class="fig__badges"><span class="prov prov--run">Recorded run · DS_Actual_CP @ b80db89</span></div>
             </header>
 
@@ -230,7 +230,7 @@
                     </select></span>
                   </div>
                   <div class="nb-field">
-                    <label class="nb-field__label" for="size">Insert calls</label>
+                    <label class="nb-field__label" for="size">Keys per batch</label>
                     <span class="nb-select"><select id="size">
                       <option value="1000">1,000</option>
                       <option value="5000">5,000</option>
@@ -240,8 +240,9 @@
                   <div class="nb-field">
                     <label class="nb-field__label" for="metric">Measurement</label>
                     <span class="nb-select"><select id="metric">
-                      <option value="height">Final height</option>
-                      <option value="time">Batch time</option>
+                      <option value="height">Height after insertion</option>
+                      <option value="time">Insertion batch time</option>
+                      <option value="search">Search batch time</option>
                     </select></span>
                   </div>
                   <p class="nb-hint t-caption fg-2">Random keys use seed 42 and can repeat. Ordered inputs use each integer from 1 to the selected size once.</p>
@@ -285,10 +286,10 @@
               </div>
               <div class="nb-bench__foot">
                 <p id="tree-reading" class="nb-reading instrument-reading" role="status">At 10,000 ascending insertions, the splay tree has one level per key. The AVL tree reaches 14 levels.</p>
-                <p class="nb-scope mono"><strong>Single run.</strong> Each configuration has one recorded run; every timing is one measurement, not an average.</p>
+                <p class="nb-scope mono"><strong>Single run.</strong> Each timing is one whole-batch observation. There were no repeated trials or measurements of individual lookup latency.</p>
                 <p class="nb-source mono"><span>Source</span>
                   <a class="evidence instrument-source" href="https://github.com/DurgeshC16/DS_Actual_CP/blob/b80db89f864a8dfa09558a4292f029df4fc537c1/dashboard/metrics.json">Recorded data<svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#arrow-up-right"></use></svg><span class="vh"> (metrics.json at commit b80db89, opens external site)</span></a>
-                  <a class="evidence" href="https://github.com/DurgeshC16/DS_Actual_CP/blob/b80db89f864a8dfa09558a4292f029df4fc537c1/src/BenchmarkRunner.cpp#L32-L55">Runner L32–55<svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#arrow-up-right"></use></svg><span class="vh"> (BenchmarkRunner.cpp, opens external site)</span></a>
+                  <a class="evidence" href="https://github.com/DurgeshC16/DS_Actual_CP/blob/b80db89f864a8dfa09558a4292f029df4fc537c1/src/BenchmarkRunner.cpp#L32-L71">Runner L32–71<svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#arrow-up-right"></use></svg><span class="vh"> (BenchmarkRunner.cpp, opens external site)</span></a>
                   <a class="evidence" href="https://github.com/DurgeshC16/DS_Actual_CP/blob/b80db89f864a8dfa09558a4292f029df4fc537c1/src/DatasetGenerator.cpp#L29-L47">Seed 42 generator<svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#arrow-up-right"></use></svg><span class="vh"> (DatasetGenerator.cpp, opens external site)</span></a>
                 </p>
               </div>
@@ -309,9 +310,37 @@
             <details class="nb-more method">
               <summary>How the measurements were taken</summary>
               <div class="nb-more__body prose">
-                <p>Each configuration has one recorded run. Height counts levels, with a single node at level one. Time covers the full insertion batch and excludes key generation and height measurement. Random inputs use seed 42 and can repeat keys. Ordered inputs use each integer from 1 through the selected size once.</p>
+                <p>Each configuration has one recorded run. Height counts levels, with a single node at level one. The runner times insertion, measures height, resets the operation counters and then searches for each input key in its original order. Search timing excludes tree construction and height measurement. All lookups target inserted keys. Random inputs use seed 42 and can repeat keys. Ordered inputs use each integer from 1 through the selected size once.</p>
                 <p>In the ascending workload, each new key is the largest. Splaying moves it to the root, with the previous tree on its left. Repeating that step creates the chain visible in the height measurements.</p>
-                <p>The source project records 375 runs: five trees, five operations, five datasets and three sizes. This page plots the 27 insert runs for AVL, red-black and splay trees on ascending, random and descending keys. The values match the source file exactly.</p>
+                <p>The source project records 375 runs: five trees, five operations, five datasets and three sizes. For its three trees, three key orders and three batch sizes, this page pairs 27 insertion records with their 27 search records. Height is measured after insertion only. The splay implementation moves each found node to the root.</p>
+              </div>
+            </details>
+
+            <details class="nb-more">
+              <summary>What changes during a successful search?</summary>
+              <div class="nb-more__body prose">
+                <p>After 10,000 ascending insertions, splay starts the lookup batch as a chain. Its <a href="https://github.com/DurgeshC16/DS_Actual_CP/blob/b80db89f864a8dfa09558a4292f029df4fc537c1/src/SplayTree.cpp#L120-L127">search routine</a> rotates each found node to the root. Across the batch it recorded 44,112 rotations, or 4.41 per lookup. AVL and red-black recorded zero search rotations. The starting height alone cannot describe the path taken by every lookup.</p>
+              </div>
+              <div class="nb-table-wrap" tabindex="0" role="region" aria-labelledby="trees-search-cap">
+                <table class="nb-table">
+                  <caption id="trees-search-cap">Successful search batches · one timing per tree, order and size</caption>
+                  <thead><tr><th scope="col">Order and keys</th><th scope="col">AVL (ms)</th><th scope="col">Red-black (ms)</th><th scope="col">Splay (ms)</th><th scope="col">Splay rotations</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Ascending · 1,000</th><td>0.0121</td><td>0.0103</td><td>0.0245</td><td>4,374</td></tr>
+                      <tr><th scope="row">Ascending · 5,000</th><td>0.0895</td><td>0.0567</td><td>0.1525</td><td>22,028</td></tr>
+                      <tr><th scope="row">Ascending · 10,000</th><td>0.1747</td><td>0.2196</td><td>0.4132</td><td>44,112</td></tr>
+                    </tbody>
+                    <tbody>
+                      <tr><th scope="row">Descending · 1,000</th><td>0.0090</td><td>0.0104</td><td>0.0240</td><td>4,374</td></tr>
+                      <tr><th scope="row">Descending · 5,000</th><td>0.0837</td><td>0.0574</td><td>0.1784</td><td>22,028</td></tr>
+                      <tr><th scope="row">Descending · 10,000</th><td>0.1851</td><td>0.1376</td><td>0.3714</td><td>44,112</td></tr>
+                    </tbody>
+                    <tbody>
+                      <tr><th scope="row">Random · 1,000</th><td>0.0209</td><td>0.0239</td><td>0.1346</td><td>12,862</td></tr>
+                      <tr><th scope="row">Random · 5,000</th><td>0.1453</td><td>0.1834</td><td>0.8103</td><td>81,358</td></tr>
+                      <tr><th scope="row">Random · 10,000</th><td>0.3851</td><td>0.4444</td><td>2.5484</td><td>177,138</td></tr>
+                    </tbody>
+                </table>
               </div>
             </details>
 

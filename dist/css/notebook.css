@@ -235,7 +235,7 @@ html.js .notebook [data-nojs-only] { display: none; }
   clip-path: inset(0 calc((1 - var(--fraction, 0)) * 100%) 0 0 round 0 4px 4px 0);
   transition: clip-path var(--d-travel) var(--e-out), opacity var(--d-response) linear;
 }
-.nb-plot[data-metric="time"] .nb-bar { opacity: 0; }
+.nb-plot:not([data-metric="height"]) .nb-bar { opacity: 0; }
 /* The lane extends 10 px past each end of the track and clips, so the translated
    full-width marker boxes never add page overflow while end dots stay whole. */
 .nb-lane { position: absolute; inset: -4px -10px; overflow: hidden; pointer-events: none; }
@@ -270,7 +270,7 @@ html.js .notebook [data-nojs-only] { display: none; }
 .nb-key--dot { width: 12px; height: 12px; border-radius: var(--r-dot); background: var(--fg); }
 .nb-key--ring { width: 10px; height: 10px; border-radius: var(--r-dot); border: 1.5px solid var(--fg-2); }
 .nb-key--bar { width: 18px; height: 8px; background: var(--fg); border-radius: 0 3px 3px 0; }
-.nb-plot[data-metric="time"] .nb-legend__bar { display: none; }
+.nb-plot:not([data-metric="height"]) .nb-legend__bar { display: none; }
 .nb-plot .fig__cap { margin-top: var(--s-4); }
 .nb-tip {
   position: absolute; left: var(--tip-x, 0); top: var(--tip-y, 0); z-index: 2;

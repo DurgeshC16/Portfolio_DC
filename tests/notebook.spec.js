@@ -64,12 +64,12 @@ test.describe('tree benchmark', () => {
     expect(data.source).toContain('/blob/b80db89');
   });
 
-  test('all 18 configurations render the values in tree-benchmarks.js (item 29)', async ({ page }) => {
+  test('all 27 configurations render the values in tree-benchmarks.js (item 29)', async ({ page }) => {
     await load(page, NB);
     await waitEnhanced(page);
     for (const order of ['ascending', 'random', 'descending']) {
       for (const size of ['1000', '5000', '10000']) {
-        for (const metric of ['height', 'time']) {
+        for (const metric of ['height', 'time', 'search']) {
           await page.selectOption('#order', order);
           await page.selectOption('#size', size);
           await page.selectOption('#metric', metric);
@@ -81,11 +81,17 @@ test.describe('tree benchmark', () => {
             const tree = data.trees.find((t) => row.text.toLowerCase().startsWith(t.toLowerCase()));
             expect(tree, `row "${row.text}" names a tree`).toBeTruthy();
             const rec = data.records.find((r) => r.tree === tree && r.workload === workload[order] && r.size === Number(size));
-            const expected = metric === 'time' ? rec.batchMs.toFixed(4) : new Intl.NumberFormat('en-US').format(rec.height);
+            const time = metric === 'search' ? rec.searchMs : rec.batchMs;
+            const expected = metric === 'height' ? new Intl.NumberFormat('en-US').format(rec.height) : time.toFixed(4);
             expect(row.value, `${key} ${tree}`).toBe(expected);
           }
           const reading = norm(await page.locator('#tree-reading').textContent());
           if (READINGS[key]) expect(reading, key).toBe(READINGS[key]);
+          if (metric === 'search') {
+            const splay = data.records.find((r) => r.tree === 'Splay' && r.workload === workload[order] && r.size === Number(size));
+            expect(reading, key).toContain(new Intl.NumberFormat('en-US').format(splay.searchRotations) + ' rotations');
+            await expect(page.locator('#plot-caption')).toContainText('Search batch time');
+          }
           if (metric === 'time') {
             const runs = data.records.filter((r) => r.workload === workload[order] && r.size === Number(size));
             const best = runs.reduce((a, b) => (b.batchMs < a.batchMs ? b : a));
