@@ -62,15 +62,16 @@
 
     /* ---- Notebook entries (projects/notebook.html; audit-code §2.1) ---- */
     { id: 'n-trees', group: 'note', title: 'How tall does a tree grow?', hint: 'Notebook · insertion order and tree height', href: 'projects/notebook.html#trees', icon: 'arrow-right', kw: 'trees avl red black splay height benchmark insertion order' },
+    { id: 'n-trees-search', group: 'note', title: 'Search rotations in a splay tree', hint: 'Notebook · 10,000 successful lookups after ascending insertions', href: 'projects/notebook.html#trees?order=ascending&size=10000&metric=search', icon: 'play', kw: 'splay search timing rotations lookup benchmark' },
     { id: 'n-trees-random', group: 'note', title: 'Tree heights, random insertion order', hint: 'Notebook · 10,000 insert calls, height', href: 'projects/notebook.html#trees?order=random&size=10000&metric=height', icon: 'play', kw: 'trees random order height benchmark' },
     { id: 'n-retrieval', group: 'note', title: 'Which review surfaces first?', hint: 'Notebook · reciprocal rank fusion', href: 'projects/notebook.html#retrieval', icon: 'arrow-right', kw: 'retrieval rrf rank fusion bm25 semantic hybrid search review summarizer' },
     { id: 'n-insertion', group: 'note', title: 'AVL insertion replay', hint: 'Notebook · step through ascending insertions', href: 'projects/notebook.html#insertion', icon: 'play', kw: 'avl insertion replay step canvas' },
 
     /* ---- Research (ledger §0b updated evidence) ---- */
     { id: 'r-icnpcv', group: 'research', title: 'Lightweight Handwritten Character Recognition Using EfficientNetB0', hint: 'Published and presented · IEEE ICNPCV 2026', href: 'https://doi.org/10.1109/icnpcv69434.2026.11708952', external: true, icon: 'arrow-up-right', kw: 'paper ieee icnpcv emnist handwriting efficientnet publication doi' },
-    { id: 'r-icondeepcom', group: 'research', title: 'Federated learning for cross-cultural ASD research', hint: 'Accepted · IConDeepCom 2026 · ICONDEEPCOM26_079', href: 'index.html#research', icon: 'arrow-right', kw: 'paper conference federated asd icondeepcom' },
-    { id: 'r-tutor', group: 'research', title: 'Neuro-Symbolic Agentic AI for Concept-Level Learning and Misconception Repair', hint: 'Accepted manuscript · co-author', href: 'index.html#research', icon: 'arrow-right', kw: 'paper tutor misconception repair tree learning' },
-    { id: 'r-patent', group: 'research', title: 'A System Consisting of Solar Technology with Hydroponics', hint: 'Co-inventor · No. 2025/09215 · Granted 24 June 2026', href: 'index.html#research', icon: 'arrow-right', kw: 'patent granted co-inventor solar hydroponics' },
+    { id: 'r-icondeepcom', group: 'research', title: 'Federated learning for cross-cultural ASD research', hint: 'Accepted · IConDeepCom 2026 · ICONDEEPCOM26_079', href: 'index.html#paper-federated', icon: 'arrow-right', kw: 'paper conference federated asd icondeepcom' },
+    { id: 'r-tutor', group: 'research', title: 'Neuro-Symbolic Agentic AI for Concept-Level Learning and Misconception Repair', hint: 'Accepted manuscript · co-author', href: 'index.html#paper-tutor', icon: 'arrow-right', kw: 'paper tutor misconception repair tree learning' },
+    { id: 'r-patent', group: 'research', title: 'A System Consisting of Solar Technology with Hydroponics', hint: 'Co-inventor · No. 2025/09215 · Granted 24 June 2026', href: 'index.html#patent-hydroponics', icon: 'arrow-right', kw: 'patent granted co-inventor solar hydroponics' },
 
     /* ---- Actions ---- */
     { id: 'a-copy', group: 'action', title: 'Copy email address', hint: 'durgesh.chaudhari24@vit.edu', action: 'copy-email', icon: 'copy', kw: 'copy email address contact clipboard mail' },

@@ -14,29 +14,82 @@
   var DC = window.DC;
   var doc = document;
 
-  /* Keep a single native, responsive image for each printed brief. With scripting
-     disabled, noscript renders it directly. Otherwise fetch it near the sheet. */
-  var stack = doc.querySelector('.sheet__stack');
-  if (stack) {
-    function loadSheets() {
-      stack.querySelectorAll('noscript[data-sheet-image]').forEach(function (source) {
+  /* Keep every exhibit readable without JavaScript and when the viewport widens. */
+  var picker = doc.getElementById('work-sample');
+  if (picker) {
+    var narrow = window.matchMedia('(max-width: 759px)');
+    var samples = doc.querySelectorAll('[data-sample]');
+    function displaySample() {
+      picker.parentElement.hidden = !narrow.matches;
+      samples.forEach(function (sample) {
+        sample.hidden = narrow.matches && sample.dataset.sample !== picker.value;
+      });
+    }
+    function restoreSample() {
+      var saved = history.state && history.state.workSample;
+      if (Array.from(picker.options).some(function (option) { return option.value === saved; })) picker.value = saved;
+      displaySample();
+    }
+    picker.addEventListener('change', function () {
+      displaySample();
+      try { history.replaceState(Object.assign({}, history.state, { workSample: picker.value }), ''); } catch (e) {}
+    });
+    narrow.addEventListener('change', displaySample);
+    window.addEventListener('pageshow', restoreSample);
+    restoreSample();
+  }
+
+  function revealRecord() {
+    var record = doc.getElementById(location.hash.slice(1));
+    if (record && record.matches('details.pub-entry')) record.open = true;
+  }
+  revealRecord();
+  window.addEventListener('hashchange', revealRecord);
+  window.addEventListener('pageshow', revealRecord);
+
+  doc.querySelectorAll('.pub').forEach(function (entry) {
+    var copy = entry.querySelector('[data-copy]');
+    var fields = ['.pub__authors', '.pub__title', '.pub__venue'];
+    var reference = fields.map(function (selector) {
+      var field = entry.querySelector(selector);
+      if (!field) return '';
+      var text = field.textContent.trim();
+      return /[.!?]$/.test(text) ? text : text + '.';
+    }).filter(Boolean);
+    var status = Array.from(entry.querySelectorAll('.chip'), function (chip) { return chip.textContent; });
+    var doi = entry.querySelector('a[href^="https://doi.org/"]');
+    reference.push('Status: ' + status.join(' and ').toLowerCase() + '.');
+    if (doi) reference.push(doi.href);
+    copy.dataset.copy = reference.join(' ');
+    copy.hidden = false;
+  });
+
+  /* Native lazy loading can fetch a full gallery several screens ahead. Keep the
+     authored picture and its no-script fallback in one place, with reserved space. */
+  function loadPicturesNear(host, margin) {
+    if (!host) return;
+    function load() {
+      host.querySelectorAll('noscript[data-deferred-picture]').forEach(function (source) {
         var template = doc.createElement('template');
         template.innerHTML = source.textContent;
         source.replaceWith(template.content);
       });
     }
     if ('IntersectionObserver' in window) {
-      var sheetObserver = new IntersectionObserver(function (entries) {
+      var observer = new IntersectionObserver(function (entries) {
         if (!entries[0].isIntersecting) return;
-        sheetObserver.disconnect();
-        loadSheets();
-      }, { rootMargin: '700px 0px' });
-      sheetObserver.observe(stack);
+        observer.disconnect();
+        load();
+      }, { rootMargin: margin });
+      observer.observe(host);
     } else {
-      loadSheets();
+      load();
     }
-    window.addEventListener('beforeprint', loadSheets, { once: true });
+    window.addEventListener('beforeprint', load, { once: true });
   }
+  loadPicturesNear(doc.querySelector('#slide-kaaran .mat'), '180px 0px');
+  loadPicturesNear(doc.querySelector('.sheet__stack'), '700px 0px');
+
   if (!DC || !doc.querySelector('[data-bento], [data-dawn]')) return;
 
   var EASE_OUT = 'cubic-bezier(.16, 1, .3, 1)';

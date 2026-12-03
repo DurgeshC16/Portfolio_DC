@@ -11,11 +11,13 @@
 (function () {
   'use strict';
   var DC = window.DC;
-  if (!DC || DC.palette || !DC.paletteIndex) return;
+  if (!DC || DC.palette) return;
 
   var doc = document;
   var html = doc.documentElement;
   var IDX = DC.paletteIndex;
+  var indexURL = new URL('palette-index.js', document.currentScript.src);
+  var loadingIndex = false;
   var MAX = 8;
   var RECENT_KEY = 'dc.palette.recent';
   var CLOSE_MS = 240;   /* --d-response */
@@ -92,9 +94,35 @@
 
   /* ---------- index helpers ---------- */
   var groupOrder = {};
-  IDX.groups.forEach(function (g, i) { groupOrder[g.id] = i; });
   var groupLabel = {};
-  IDX.groups.forEach(function (g) { groupLabel[g.id] = g.label; });
+  function indexGroups() {
+    IDX.groups.forEach(function (g, i) {
+      groupOrder[g.id] = i;
+      groupLabel[g.id] = g.label;
+    });
+  }
+  if (IDX) indexGroups();
+
+  function requestIndex() {
+    if (IDX || loadingIndex) return;
+    loadingIndex = true;
+    var script = doc.createElement('script');
+    script.src = indexURL.href;
+    script.onload = function () {
+      loadingIndex = false;
+      IDX = DC.paletteIndex;
+      if (!IDX) { script.onerror(); return; }
+      indexGroups();
+      if (isOpen()) render(input.value);
+    };
+    script.onerror = function () {
+      script.remove();
+      loadingIndex = false;
+      empty.textContent = 'Search could not load. Close and reopen search to try again.';
+      announce(empty.textContent);
+    };
+    doc.head.appendChild(script);
+  }
 
   function norm(s) {
     s = String(s || '');
@@ -303,6 +331,12 @@
   }
 
   function render(raw) {
+    if (!IDX) {
+      list.hidden = true;
+      empty.hidden = false;
+      if (loadingIndex) empty.textContent = 'Loading search…';
+      return;
+    }
     var res = search(raw);
     rows = res.rows;
     var htmlOut = '', lastGroup = null, gi = 0;
@@ -388,6 +422,7 @@
     opener = navOpener || from || doc.activeElement;
     flash = {};
     input.value = '';
+    requestIndex();
     render('');
     dlg.classList.remove('is-closing', 'is-open');
     if (!dlg.open) {
@@ -426,12 +461,18 @@
 
   /* ---------- activation ---------- */
   function sameDocument(url) {
-    return url.href.split('#')[0] === location.href.split('#')[0];
+    function indexPath(path) { return path.replace(/\/index\.html$/, '/'); }
+    return url.origin === location.origin && url.search === location.search &&
+      indexPath(url.pathname) === indexPath(location.pathname);
   }
 
   /* focus a section's heading after an in-page jump (no ring: it is not a control) */
   function land(target) {
     if (!target) return;
+    if (target.matches('details')) {
+      target.querySelector('summary').focus({ preventScroll: true });
+      return;
+    }
     var h = target.matches('h1, h2, h3') ? target : target.querySelector('h1, h2, h3');
     if (!h) return;
     if (!h.hasAttribute('tabindex')) { h.setAttribute('tabindex', '-1'); h.setAttribute('data-dc-landing', ''); }
@@ -458,6 +499,7 @@
            and move focus to the section heading (not back to the opener) */
         finish(false);
         try { history.pushState(history.state, '', url.hash); } catch (e) {}
+        if (target.matches('details')) target.open = true;
         target.scrollIntoView({ behavior: DC.prefs.reduce ? 'auto' : 'smooth', block: 'start' });
         land(target);
         return;

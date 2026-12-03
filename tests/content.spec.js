@@ -100,6 +100,7 @@ test('research records and credentials match the dated evidence in ledger §0b',
 
   const ieee = records.filter({ hasText: 'Handwritten Character Recognition' });
   await expect(ieee.locator('.chip')).toHaveText(['Published', 'Presented']);
+  await ieee.locator('summary').click();
   await expect(ieee.getByRole('link', { name: /DOI/ })).toHaveAttribute('href', 'https://doi.org/10.1109/icnpcv69434.2026.11708952');
   const federated = records.filter({ hasText: 'Cross-Cultural ASD' });
   await expect(federated.locator('.chip')).toHaveText('Accepted');
@@ -111,6 +112,7 @@ test('research records and credentials match the dated evidence in ledger §0b',
   await expect(patent.locator('.chip')).toHaveText('Granted');
   await expect(patent).toContainText('2025/09215');
   await expect(patent).toContainText('24 June 2026');
+  await page.locator('.recog summary').click();
   for (const [title, path] of [
     ['Deep Learning Specialization', 'specialization/IUL2VTFTL1RV'],
     ['IBM Full Stack Software Developer Professional Certificate', 'professional-cert/IRVG1NOM9YUA'],

@@ -103,3 +103,11 @@ test('focus ring is visible (>= 3px outline or box-shadow) on header, paper and 
     expect(ok, `${sel}: ${JSON.stringify(ring)}`).toBe(true);
   }
 });
+
+test('@responsive axe: expanded research, credentials and skills are accessible', async ({ page }) => {
+  await page.goto('index.html#paper-federated');
+  await page.locator('.recog summary').click();
+  await page.locator('.skills summary').click();
+  const result = await axe(page).include('#record').analyze();
+  expect(result.violations).toEqual([]);
+});

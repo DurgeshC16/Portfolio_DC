@@ -38,7 +38,6 @@
     <script src="js/gallery.js" defer></script>
     <script src="js/home.js" defer></script>
     <script src="js/nav.js" defer></script>
-    <script src="js/palette-index.js" defer></script>
     <script src="js/palette.js" defer></script>
     <script src="js/cursor.js" defer></script>
     <script src="js/transitions.js" defer></script>
@@ -138,10 +137,10 @@
                   <span class="vh">Kaaran case study. </span>
                   <span class="plate__art plate__art--capture" data-vt-key="kaaran">
                     <span class="mat">
-                      <picture>
+                      <noscript data-deferred-picture><picture>
                         <source media="(max-width: 759px)" srcset="assets/img/plates/kaaran-source-drawer-compact-390.webp 390w, assets/img/plates/kaaran-source-drawer-compact-780.webp 780w" sizes="80vw" width="780" height="488">
                         <img src="assets/img/plates/kaaran-source-drawer-1216.webp" srcset="assets/img/plates/kaaran-source-drawer-608.webp 608w, assets/img/plates/kaaran-source-drawer-1216.webp 1216w" sizes="(min-width: 1100px) min(36vw, 530px), 56vw" width="1216" height="760" alt="Kaaran live demo on synthetic data: a kendra card cites the figure 11.6, and the source drawer beside it lists the two files, the filter and the 120 matched rows behind that figure." loading="lazy" decoding="async" draggable="false">
-                      </picture>
+                      </picture></noscript>
                       <svg class="annot annot--full" viewBox="0 0 1216 760" aria-hidden="true" focusable="false">
                         <defs><mask id="kaaran-lead-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1216" height="760"><path class="annot__draw annot__draw--lead" d="M124 436 C 330 380, 560 150, 728 98" pathLength="1" fill="none" stroke="#fff" stroke-width="14"/></mask></defs>
                         <ellipse class="annot__mark annot__draw annot__draw--a" cx="78" cy="451" rx="46" ry="26" pathLength="1"/>
@@ -406,7 +405,7 @@
                   <dl class="facts facts--stack facts--deck">
                     <div><dt>Role</dt><dd>My C++ benchmark · sole author of DS_Actual_CP</dd></div>
                     <div><dt>Stack</dt><dd>C++17 · CMake · vanilla JS · canvas</dd></div>
-                    <div><dt>Status</dt><dd>27 recorded runs · source pinned at b80db89</dd></div>
+                    <div><dt>Status</dt><dd>27 insertion runs and 27 search runs · b80db89</dd></div>
                   </dl>
                   <a class="btn btn--text slide__cta" href="projects/notebook.html">Open the notebook<span class="vh">: Engineering notebook</span><svg class="icon icon--arrow-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-right"></use></svg></a>
                 </div>
@@ -440,24 +439,30 @@
         <div class="dawn__inner" data-dawn-inner>
           <div class="grid section-head section-head--offset ev-head">
             <div class="running-head" aria-hidden="true"><span><b>II</b> — From the archive</span><span>Plates 06–09</span><span>p. 03</span></div>
-            <h2 class="section-head__title t-display" id="evidence-title" data-reveal>Evidence, <em>set in type.</em></h2>
-            <p class="section-head__dek ev-head__dek">Three artefacts from inside the projects, and an index of the rest: the brief Kaaran writes for an education officer, the verdicts anyone can check in CertiVault, and the arithmetic behind a ranking.</p>
-            <p class="section-head__note ev-head__note">Every plate links to its source. Figures from the Kaaran demo are synthetic and labelled so.</p>
+            <h2 class="section-head__title t-display" id="evidence-title" data-reveal>Inside the <em>projects.</em></h2>
+            <p class="section-head__dek ev-head__dek">Inspect a bilingual brief, a certificate verdict and a worked example of search ranking.</p>
           </div>
 
           <div class="grid bento" data-bento>
+            <label class="sample-picker" hidden><span>Work sample</span>
+              <select id="work-sample">
+                <option value="brief">Kaaran · Bilingual brief</option>
+                <option value="certificate">CertiVault · Verification</option>
+                <option value="ranking">Notebook · Search ranking</option>
+              </select>
+            </label>
             <!-- Pl. 06 · Sheet: authentic capture (assets-candidates/kaaran/kaaran-brief-print-mr-a4.png, crop 0,0,1588,1566 laid on an A4 sheet; see docs/handoff/D-sections.md) -->
-            <article class="tile tile--sheet" data-tile data-reveal="media">
-              <a class="tile__hit" href="projects/kaaran.html" aria-labelledby="pl06-title" aria-describedby="pl06-desc pl06-prov"></a>
+            <article class="tile tile--sheet" data-sample="brief" data-tile data-reveal="media">
+              <a class="tile__hit" href="projects/kaaran.html#bilingual-brief" aria-labelledby="pl06-title" aria-describedby="pl06-desc pl06-prov"></a>
               <div class="tile__card" data-tile-card>
                 <div class="tile__media sheet" data-surface="night" data-surface-local data-reveal-clip aria-hidden="true">
                   <span class="tile__index">Pl. 06</span>
                   <div class="sheet__stack">
                     <div class="sheet__page sheet__page--en">
-                      <noscript data-sheet-image><img src="assets/img/home/kaaran-brief-en-880.webp" srcset="assets/img/home/kaaran-brief-en-520.webp 520w, assets/img/home/kaaran-brief-en-880.webp 880w" sizes="(min-width: 1100px) min(26vw, 420px), (min-width: 760px) 32vw, 66vw" width="880" height="1245" alt="" loading="lazy" decoding="async"></noscript>
+                      <noscript data-deferred-picture><img src="assets/img/home/kaaran-brief-en-880.webp" srcset="assets/img/home/kaaran-brief-en-520.webp 520w, assets/img/home/kaaran-brief-en-880.webp 880w" sizes="(min-width: 1100px) min(26vw, 420px), (min-width: 760px) 32vw, 66vw" width="880" height="1245" alt="" loading="lazy" decoding="async"></noscript>
                     </div>
                     <div class="sheet__page sheet__page--mr" data-sheet-page>
-                      <noscript data-sheet-image><img src="assets/img/home/kaaran-brief-mr-880.webp" srcset="assets/img/home/kaaran-brief-mr-520.webp 520w, assets/img/home/kaaran-brief-mr-880.webp 880w" sizes="(min-width: 1100px) min(26vw, 420px), (min-width: 760px) 32vw, 66vw" width="880" height="1245" alt="" loading="lazy" decoding="async"></noscript>
+                      <noscript data-deferred-picture><img src="assets/img/home/kaaran-brief-mr-880.webp" srcset="assets/img/home/kaaran-brief-mr-520.webp 520w, assets/img/home/kaaran-brief-mr-880.webp 880w" sizes="(min-width: 1100px) min(26vw, 420px), (min-width: 760px) 32vw, 66vw" width="880" height="1245" alt="" loading="lazy" decoding="async"></noscript>
                       <span class="sheet__note" style="--y: 10.2%"><b>A</b> What needs attention</span>
                       <span class="sheet__note" style="--y: 22%"><b>B</b> Why it may be happening</span>
                       <span class="sheet__note" style="--y: 45%"><b>C</b> What to do</span>
@@ -475,14 +480,14 @@
               <div class="tile__cap" data-reveal-caption>
                 <p class="tile__no"><span>Pl. 06</span> Kaaran</p>
                 <h3 class="tile__title" id="pl06-title"><span class="tile__title-text">Kaaran’s one-page brief, in Marathi and English</span><svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-up-right"></use></svg></h3>
-                <p class="tile__desc" id="pl06-desc">Each answer has a one-page evidence brief: what needs attention, why it may be happening, and what to do. Code computes every figure; the model writes the sentences around them.</p>
+                <p class="tile__desc" id="pl06-desc">Each brief identifies a priority, possible causes and a next step. Code computes the figures, and the language model explains them.</p>
                 <p class="tile__badges" id="pl06-prov"><span class="prov">Live demo capture</span><span class="prov prov--synthetic">Synthetic data</span><span class="tile__src">Captured 2026-11-23 from the live demo</span></p>
               </div>
             </article>
 
             <!-- Pl. 07 · Specimen: original drawing. Verdict names and check order from Web_Tech_CP README.md:7-13, 106-125 (ledger §3.4) -->
-            <article class="tile tile--specimen" data-tile data-reveal="media">
-              <a class="tile__hit" href="projects/certivault.html" aria-labelledby="pl07-title" aria-describedby="pl07-desc pl07-prov"></a>
+            <article class="tile tile--specimen" data-sample="certificate" data-tile data-reveal="media">
+              <a class="tile__hit" href="projects/certivault.html#walkthrough" aria-labelledby="pl07-title" aria-describedby="pl07-desc pl07-prov"></a>
               <div class="tile__card" data-tile-card>
                 <div class="tile__media specimen" data-reveal-clip aria-hidden="true">
                   <span class="specimen__label">Specimen · Pl. 07</span>
@@ -522,13 +527,13 @@
               <div class="tile__cap" data-reveal-caption>
                 <p class="tile__no"><span>Pl. 07</span> CertiVault</p>
                 <h3 class="tile__title" id="pl07-title"><span class="tile__title-text">CertiVault, six verdicts</span><svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-up-right"></use></svg></h3>
-                <p class="tile__desc" id="pl07-desc">Anyone can verify a certificate without an account and gets one of six verdicts. The checks run in a fixed order, so each certificate gets exactly one verdict.</p>
+                <p class="tile__desc" id="pl07-desc">Seven checks run in a fixed order. The first failed check determines which verdict a visitor sees.</p>
                 <p class="tile__badges" id="pl07-prov"><span class="prov prov--drawing">Original drawing</span><span class="chip">Coursework</span><span class="chip">No live demo yet</span></p>
               </div>
             </article>
 
             <!-- Pl. 08 · Worked example: reviews and ranks match notebook.js "overlap" scenario (fictional reviews); scores computed, k = 60, 1-based rank (audit-code §3.5) -->
-            <article class="tile tile--worked" data-tile data-reveal="media">
+            <article class="tile tile--worked" data-sample="ranking" data-tile data-reveal="media">
               <a class="tile__hit" href="projects/notebook.html#retrieval" aria-labelledby="pl08-title" aria-describedby="pl08-desc pl08-src pl08-prov"></a>
               <div class="tile__card" data-tile-card>
                 <div class="tile__media worked" data-reveal-clip aria-hidden="true">
@@ -567,11 +572,12 @@
             </article>
 
             <!-- Pl. 09 · Index: INDEX-placement projects (ledger §3). Oral-Cancer-AI omitted until its README is corrected (ledger §3.9, Q-9). Tutor and federated are gallery plates (§12.8). -->
-            <section class="tile tile--index" aria-labelledby="pl09-title" data-reveal="lines">
-              <p class="tile__no" data-reveal-item><span>Pl. 09</span> Index</p>
-              <h3 class="index__title" id="pl09-title" data-reveal-item>Also in the archive</h3>
+            <section class="tile tile--index" aria-labelledby="pl09-title">
+              <p class="tile__no"><span>Pl. 09</span> Index</p>
+              <h3 class="index__title" id="pl09-title">Also in the archive</h3>
+              <details class="archive-disclosure"><summary>Explore four more projects</summary>
               <ol class="index-list">
-                <li data-reveal-item>
+                <li>
                   <div class="index-row">
                     <span class="index-row__no" aria-hidden="true">01</span>
                     <a class="index-row__title" href="https://github.com/DurgeshC16/Data_science_cp/tree/master" aria-describedby="ix1-d ix1-c">Cascade-XID<span class="vh">, repository (opens external site)</span></a>
@@ -580,7 +586,7 @@
                     <span class="index-row__go" aria-hidden="true">Repo<svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
                   </div>
                 </li>
-                <li data-reveal-item>
+                <li>
                   <div class="index-row">
                     <span class="index-row__no" aria-hidden="true">02</span>
                     <a class="index-row__title" href="https://github.com/Niraj-Chavan/review-summarizer" aria-describedby="ix2-d">Review Summarizer<span class="vh">, repository (opens external site)</span></a>
@@ -588,7 +594,7 @@
                     <span class="index-row__go" aria-hidden="true">Repo<svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
                   </div>
                 </li>
-                <li data-reveal-item>
+                <li>
                   <div class="index-row">
                     <span class="index-row__no" aria-hidden="true">03</span>
                     <a class="index-row__title" href="https://github.com/Niraj-Chavan/SMARTCARE-AN-offline-First-AI-system" aria-describedby="ix3-d">SmartCare<span class="vh">, repository (opens external site)</span></a>
@@ -596,16 +602,17 @@
                     <span class="index-row__go" aria-hidden="true">Repo<svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
                   </div>
                 </li>
-                <li data-reveal-item>
+                <li>
                   <div class="index-row">
                     <span class="index-row__no" aria-hidden="true">04</span>
                     <a class="index-row__title" href="projects/notebook.html#trees" aria-describedby="ix4-d">How tall does a tree grow?<span class="vh">, notebook entry</span></a>
-                    <span class="index-row__desc" id="ix4-d">27 recorded runs from my C++17 benchmark of AVL, red-black and splay trees. <span class="index-row__credit">Notebook entry</span></span>
+                    <span class="index-row__desc" id="ix4-d">Compare insertion and search across 27 configurations of AVL, red-black and splay trees. <span class="index-row__credit">Notebook entry</span></span>
                     <span class="prov prov--run">Recorded run</span>
                     <span class="index-row__go" aria-hidden="true">Notebook<svg class="icon icon--arrow-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-right"></use></svg></span>
                   </div>
                 </li>
               </ol>
+              </details>
             </section>
           </div>
         </div>
@@ -618,8 +625,7 @@
         <div class="grid section-head">
           <div class="running-head" aria-hidden="true"><span><b>III</b> — The bench</span><span>Labs 01–03</span><span>Runs in your browser</span></div>
           <h2 class="section-head__title t-display" id="bench-title" data-reveal>Operate the <em>systems.</em></h2>
-          <p class="section-head__dek">Three small instruments that run the real calculation in your browser. Every state is written to the address bar, so a link reopens exactly what you see.</p>
-          <p class="section-head__note">Kaaran figures are synthetic and labelled so. The tree and averaging benches are demonstrations, not results.</p>
+          <p class="section-head__dek">Trace a source, rotate a tree or reweight a model. Each experiment has a shareable link.</p>
         </div>
         <div class="wrap bench-home__wrap">
           <div class="showcase" id="showcase">
@@ -813,49 +819,84 @@
       <div class="record" id="record" data-surface="paper">
         <div class="grid section-head rec-head">
           <div class="running-head" aria-hidden="true"><span><b>IV</b> — Research &amp; about</span><span>Papers, patent, background</span><span>p. 04</span></div>
-          <h2 class="section-head__title t-display" id="record-title" data-reveal>In print, <em>and in person.</em></h2>
-          <p class="section-head__dek rec-head__dek">Research papers, intellectual property and credentials, with links to public records where available.</p>
-          <p class="section-head__note rec-head__note">The research record includes published work and accepted manuscripts.</p>
+          <h2 class="section-head__title t-display" id="record-title" data-reveal>Research <em>and background.</em></h2>
         </div>
         <div class="grid rec-body">
           <div class="rec-left">
             <section class="research" id="research" aria-labelledby="research-heading">
               <h3 class="rec-label" id="research-heading"><span class="rec-label__no">IV.1</span> Publications and intellectual property</h3>
               <!-- Research records follow the later evidence decisions in ledger §0b. -->
-              <ol class="pubs" data-reveal="lines">
+              <ol class="pubs">
                 <li class="pub">
                   <p class="pub__meta"><span class="pub__no">R.01</span><span class="pub__kind">Conference paper · IEEE · 2026</span><span class="chip">Published</span><span class="chip">Presented</span></p>
-                  <h4 class="pub__title"><cite>Lightweight Handwritten Character Recognition Using EfficientNetB0: Transfer Learning and Augmentation Ablation on EMNIST Balanced</cite></h4>
+                  <details class="pub-entry" id="paper-icnpcv">
+                    <summary><h4 class="pub__title"><cite>Lightweight Handwritten Character Recognition Using EfficientNetB0: Transfer Learning and Augmentation Ablation on EMNIST Balanced</cite></h4></summary>
+                    <div class="pub__record">
                   <p class="pub__authors">V. Sonwane, <b>D. Chaudhari</b>, R. Chandorkar, A. Chandewar, F. Chaudhari, P. Chandak.</p>
                   <p class="pub__venue">2026 International Conference on Natural Language Processing and Computer Vision (ICNPCV), IEEE, pp. 1–8. Presented at Global Academy of Technology, Bengaluru, 17–18 July 2026.</p>
                   <p class="pub__links"><span class="cite" aria-hidden="true">[a]</span><a class="evidence" href="https://doi.org/10.1109/icnpcv69434.2026.11708952">DOI<svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-up-right"></use></svg><span class="vh"> 10.1109/icnpcv69434.2026.11708952 (opens external site)</span></a><span class="pub__id">doi:10.1109/icnpcv69434.2026.11708952</span></p>
+                    <div class="pub__actions">
+                      <a class="pub__more" href="#paper-icnpcv">Link to record</a>
+                      <button type="button" class="pub__copy" data-copy data-copy-live-id="paper-icnpcv-feedback" hidden><span data-copy-label>Copy reference</span></button>
+                    </div>
+                    <span class="vh" role="status" id="paper-icnpcv-feedback"></span>
+                    </div>
+                  </details>
                 </li>
                 <li class="pub">
                   <p class="pub__meta"><span class="pub__no">R.02</span><span class="pub__kind">Conference paper · 2026</span><span class="chip">Accepted</span></p>
-                  <h4 class="pub__title"><cite>Federated Learning Framework for Privacy-Preserving and Cross-Cultural ASD Detection from Facial Images</cite></h4>
+                  <details class="pub-entry" id="paper-federated">
+                    <summary><h4 class="pub__title"><cite>Federated Learning Framework for Privacy-Preserving and Cross-Cultural ASD Detection from Facial Images</cite></h4></summary>
+                    <div class="pub__record">
                   <p class="pub__authors">Saraswati Patil, <b>Durgesh Chaudhari</b>, Niraj Chavan, Anjali Chandewar and Falguni Chaudhari.</p>
                   <p class="pub__venue">5th International Conference on Deep Sciences for Computing and Communications (IConDeepCom 2026). Camera-ready paper ICONDEEPCOM26_079.</p>
                   <p class="pub__links"><span class="cite" aria-hidden="true">[b]</span><a class="evidence" href="https://icondeepcom.wordpress.com/">Conference site<svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-up-right"></use></svg><span class="vh"> (opens external site)</span></a><a class="pub__more" href="projects/federated.html">Research case study<svg class="icon icon--arrow-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-right"></use></svg></a></p>
+                    <div class="pub__actions">
+                      <a class="pub__more" href="#paper-federated">Link to record</a>
+                      <button type="button" class="pub__copy" data-copy data-copy-live-id="paper-federated-feedback" hidden><span data-copy-label>Copy reference</span></button>
+                    </div>
+                    <span class="vh" role="status" id="paper-federated-feedback"></span>
+                    </div>
+                  </details>
                 </li>
                 <li class="pub">
                   <p class="pub__meta"><span class="pub__no">R.03</span><span class="pub__kind">Research manuscript</span><span class="chip">Accepted</span></p>
-                  <h4 class="pub__title"><cite>Neuro-Symbolic Agentic AI for Concept-Level Learning and Misconception Repair</cite></h4>
+                  <details class="pub-entry" id="paper-tutor">
+                    <summary><h4 class="pub__title"><cite>Neuro-Symbolic Agentic AI for Concept-Level Learning and Misconception Repair</cite></h4></summary>
+                    <div class="pub__record">
                   <p class="pub__authors">Saraswati V. Patil, Falguni P. Chaudhari, Anjali Y. Chandewar, Niraj B. Chavan and <b>Durgesh N. Chaudhari</b>.</p>
                   <!-- TODO(durgesh): supply venue, date and independent acceptance record. -->
                   <p class="pub__links"><a class="pub__more" href="projects/tutor.html">Tutor case study</a></p>
+                    <div class="pub__actions">
+                      <a class="pub__more" href="#paper-tutor">Link to record</a>
+                      <button type="button" class="pub__copy" data-copy data-copy-live-id="paper-tutor-feedback" hidden><span data-copy-label>Copy reference</span></button>
+                    </div>
+                    <span class="vh" role="status" id="paper-tutor-feedback"></span>
+                    </div>
+                  </details>
                 </li>
                 <li class="pub">
                   <p class="pub__meta"><span class="pub__no">R.04</span><span class="pub__kind">Patent · 2026</span><span class="chip">Granted</span></p>
-                  <h4 class="pub__title"><cite>A System Consisting of Solar Technology with Hydroponics</cite></h4>
-                  <p class="pub__venue">One of eight co-inventors. Vishwakarma Institute of Technology filed application 2025/09215 on 31 October 2025. The grant was recorded on 24 June 2026.</p>
+                  <details class="pub-entry" id="patent-hydroponics">
+                    <summary><h4 class="pub__title"><cite>A System Consisting of Solar Technology with Hydroponics</cite></h4></summary>
+                    <div class="pub__record">
+                  <p class="pub__venue">Durgesh Chaudhari is one of eight co-inventors. Vishwakarma Institute of Technology filed application 2025/09215 on 31 October 2025. The grant was recorded on 24 June 2026.</p>
                   <!-- TODO(durgesh): add a public grant-register link when available. The university record below documents the filing. -->
                   <p class="pub__links"><span class="cite" aria-hidden="true">[c]</span><a class="evidence" href="https://www.vit.edu/wp-content/uploads/2026/05/VIT-IPR-Filed.pdf#page=58">Filing register, p. 58<svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-up-right"></use></svg><span class="vh"> (PDF, opens external site)</span></a></p>
+                    <div class="pub__actions">
+                      <a class="pub__more" href="#patent-hydroponics">Link to record</a>
+                      <button type="button" class="pub__copy" data-copy data-copy-live-id="patent-hydroponics-feedback" hidden><span data-copy-label>Copy reference</span></button>
+                    </div>
+                    <span class="vh" role="status" id="patent-hydroponics-feedback"></span>
+                    </div>
+                  </details>
                 </li>
               </ol>
             </section>
             <section class="recog" aria-labelledby="recog-heading">
               <h3 class="rec-label" id="recog-heading"><span class="rec-label__no">IV.2</span> Recognition and certifications</h3>
-              <ul class="creds" data-reveal="lines">
+              <details class="archive-disclosure"><summary>View credentials and recognition</summary>
+              <ul class="creds">
                 <li class="cred cred--lead">
                   <p class="cred__meta"><span>Hackathon · Oct–Nov 2026</span><span class="chip">Build stage · top 30</span></p>
                   <p class="cred__text">Kaaran (Team EASY COMPANY, 4 members) was selected for the Build stage (top 30 teams) of the AI for Foundational Learning Hackathon, run by ShikshaNext in collaboration with Anthropic.</p>
@@ -868,17 +909,16 @@
                 <li class="cred"><p class="cred__name">AB-100 exam passed</p><p class="cred__by">Agentic AI Business Solutions Architect certification pending.</p></li>
                 <li class="cred"><p class="cred__name">LeetCode 100 Days Badge</p><p class="cred__by"><a href="https://leetcode.com/u/strangeDC/">Algorithm practice on LeetCode<svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-up-right"></use></svg><span class="vh"> (opens external site)</span></a></p></li>
               </ul>
+              </details>
               <!-- TODO(durgesh): add Microsoft Learn share links for AI-900 and AB-100 when available. -->
             </section>
           </div>
           <section class="about" id="about" aria-labelledby="about-title">
             <h3 class="rec-label" id="about-title"><span class="rec-label__no">IV.3</span> About</h3>
-            <p class="about__lead" data-reveal>I’m a third-year B.Tech Computer Engineering student at Vishwakarma Institute of Technology (VIT), Pune. I build LLM applications where code, not the model, is responsible for the facts.</p>
+            <p class="about__lead" data-reveal>I study Computer Engineering at Vishwakarma Institute of Technology in Pune. I build language-model applications with answers that can be checked against their source data.</p>
             <div class="about__approach">
               <h4 class="about__h">How I approach a problem</h4>
-              <p class="about__principle">Split the work by what each part can be trusted with: code computes the figures, the language model explains them.</p>
-              <p>In Kaaran, Claude turns each question into a validated plan and writes sentences with placeholders; pandas code computes every figure, and a deterministic verifier rejects generated text that contains digits, school names or unsupported causal claims.</p>
-              <p>I start other problems the same way: decide what code must compute and check, let the language model explain the result, and keep a path that still works when the model is unavailable.</p>
+              <p>In Kaaran, a pandas pipeline computes each figure. A verifier checks the model’s draft for unsupported claims before the figures enter the brief.</p>
             </div>
             <dl class="facts facts--stack about__facts">
               <div><dt>Focus</dt><dd>LLM systems, ML, algorithms</dd></div>
@@ -886,15 +926,15 @@
               <div><dt>Based in</dt><dd>Pune, India</dd></div>
             </dl>
             <div class="about__cols">
-              <div class="skills">
-                <h4 class="about__h">Selected skills</h4>
+              <details class="skills archive-disclosure">
+                <summary>Selected technical skills</summary>
                 <dl class="skills__list">
                   <div><dt>LLM engineering</dt><dd>Claude API with JSON-schema plans, placeholder-constrained generation with deterministic verification, recorded-replay evaluation, RAG over FAISS, local models via Ollama</dd></div>
                   <div><dt>Backend and data</dt><dd>Python, FastAPI, pandas, DuckDB, PHP 8.2, MySQL, SQL</dd></div>
                   <div><dt>ML</dt><dd>scikit-learn, XGBoost, PyTorch, SHAP, TensorFlow/Keras (transfer learning)</dd></div>
                   <div><dt>Systems and delivery</dt><dd>C++17, Docker, Render, GitHub Actions, pytest, GoogleTest</dd></div>
                 </dl>
-              </div>
+              </details>
               <div class="edu">
                 <h4 class="about__h">Education</h4>
                 <p class="edu__deg">B.Tech, Computer Engineering</p>
