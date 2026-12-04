@@ -65,7 +65,7 @@ grep -rn "TODO(durgesh)" dist/
 - [x] **Team identified.** The C1_G3 course materials name Anjali Chandewar, Durgesh Chaudhari, Falguni Chaudhari and guide Prof. Rahul Diwate. The website reports repository maintenance and the 37 named commits plus nine under a project identity. Individual team responsibilities or confirmation of the alias can be added if documented. *(Q-8)*
 - [ ] **CI.** Get it green again (it has failed since 2026-11-18).
 - [ ] **Test count.** Reconcile it: the repo states 590, 512+78 and 690+78 in different places.
-- [ ] **Screenshots.** Capture them from the seeded demo dataset, or deploy a public demo. The supplied report and slide deck contain text, diagrams and mock certificate illustrations. Neither contains a screenshot of the running application.
+- [x] **Verification captures.** The case study includes responsive VALID and REVOKED result panels. The walkthrough covers all six outcomes. A TAMPERED application capture remains optional.
 - [ ] **GitHub description.** Add one that names CertiVault on `Web_Tech_CP`, or rename the repo.
 - [ ] **Paper draft.** Is it submitted anywhere?
 
@@ -122,6 +122,6 @@ grep -rn "TODO(durgesh)" dist/
 These are possible extensions to the existing implementation.
 
 - [ ] **Case studies.** Both featured case studies exist. Add a verified account of individual technical responsibilities when supplied.
-- [ ] **CertiVault visuals.** Replace the diagrams with real UI captures once screenshots exist.
+- [x] **CertiVault visuals.** The evaluation chapter shows the verifier’s VALID and REVOKED interfaces. The diagrams still explain key pinning and decision order.
 - [ ] **Federated results.** Add a results chart only if real per-round metrics are supplied.
-- [ ] **Notebook.** Optionally extend it with more of DS_Actual_CP's 375 recorded benchmark rows (search, delete and range operations), with the single-run caveat.
+- [x] **Notebook search measurements.** Paired 27 insertion records with 27 search records from the pinned benchmark. The method and single-run limitation appear beside the plot. Delete and range measurements remain optional extensions.

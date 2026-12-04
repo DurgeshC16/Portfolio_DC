@@ -11,10 +11,10 @@ From the repository root, run `npm run serve` with Python 3 available. Open [the
 - [Kaaran](dist/projects/kaaran.html) traces a synthetic finding to local evidence records in English and Marathi.
 - [Tree tutor](dist/projects/tutor.html) lets visitors select a node, apply or undo rotations and inspect its balance factor.
 - [Federated learning](dist/projects/federated.html) calculates a weighted model parameter from illustrative client counts.
-- [CertiVault](dist/projects/certivault.html) follows a certificate from issuance through public verification.
-- [Engineering notebook](dist/projects/notebook.html) includes seven AVL insertions, 27 archived benchmark runs and a reciprocal rank fusion experiment.
+- [CertiVault](dist/projects/certivault.html) compares two verifier screen captures and lets visitors trace the checks that determine each verdict.
+- [Engineering notebook](dist/projects/notebook.html) includes seven AVL insertions, 27 paired insertion and search configurations and a reciprocal rank fusion experiment.
 
-The homepage gallery supports keyboard navigation, dragging and touch scrolling. Ctrl/Cmd + K searches the archive. The labs and notebook encode selections in the URL. Figures and navigation have reduced-motion and JavaScript-free alternatives.
+The homepage gallery supports keyboard navigation, dragging and touch scrolling. On phones, the work-sample selector opens a brief, certificate walkthrough or ranking experiment. Research records include authorship, publication status, a permanent link and a copyable reference. Ctrl/Cmd + K searches the archive. The labs and notebook encode selections in the URL. Figures and navigation have reduced-motion and JavaScript-free alternatives.
 
 ## Browser checks
 

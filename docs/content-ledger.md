@@ -47,6 +47,11 @@ Sources: `_research/local-docs.md`, `_research/certificates-a.md`, `_research/ce
 11. **Hackathon:** a 10 Oct 2026 selection e-mail lists team "Easy Company" with the idea KAARAN in the Top-30 build stage (VERIFIED, private document). Do not use "Hack2Skill National-Level". Krithoathon 4.0 (VNR VJIET, 24–25 Apr 2026) is a participation certificate only.
 12. **LinkedIn:** use https://in.linkedin.com/in/durgesh-chaudhari-420408331 (the form used on all of Durgesh's résumés).
 
+### Portfolio evidence update, 4 December 2026
+
+- **Engineering notebook (§3.6).** The interactive plot now pairs 27 insertion records with their 27 successful-search records across the same three trees, three key orders and three sizes. For the 10,000 ascending keys, the splay tree recorded 44,112 rotations during search. Each timing covers one batch in a single run. [Pinned measurements](https://github.com/DurgeshC16/DS_Actual_CP/blob/b80db89f864a8dfa09558a4292f029df4fc537c1/dashboard/metrics.json) and [benchmark procedure](https://github.com/DurgeshC16/DS_Actual_CP/blob/b80db89f864a8dfa09558a4292f029df4fc537c1/src/BenchmarkRunner.cpp#L32-L71).
+- **CertiVault (§3.4).** The evaluation chapter includes two cropped verifier results. VALID displays “Authentic certificate” and REVOKED displays “Certificate revoked”. The original diagram and the illustrative walkthrough explain the rest of the verification sequence. [Verifier view](https://github.com/DurgeshC16/Web_Tech_CP/blob/aea2ff822ffde5af54e9f116be971585ba74d76d/public/verify.php).
+
 ---
 
 ## 1. Status vocabulary

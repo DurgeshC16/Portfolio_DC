@@ -1,8 +1,37 @@
 # Interactive archive handoff
 
-Branch `redesign/interactive-archive` · [PR #1](https://github.com/DurgeshC16/Portfolio_DC/pull/1) into `main` · updated 26 November 2026
+Branch `redesign/interactive-archive` · [PR #1](https://github.com/DurgeshC16/Portfolio_DC/pull/1) into `main` · updated 4 December 2026
 
-## Recovery and implementation matrix
+## December continuation
+
+| Component | Change | Verification |
+| --- | --- | --- |
+| Homepage evidence | A native phone selector switches among three exhibits and remembers the selection on Back. Wider screens present the three together. The brief and certificate link directly to their case-study evidence. | Select each exhibit, resize across the breakpoint, follow a case link and return. Read all three with JavaScript disabled. |
+| Research and background | Each title and status remains visible. Opening a record exposes its authorship, evidence, permanent URL and copyable reference. Credentials and skills use native disclosures. | Open a research URL directly and from search. Verify the DOI and clipboard text. Check the expanded register with axe. |
+| Search and gallery loading | The homepage requests the search index on first use. The dialog accepts input during loading and supports retry. The responsive gallery capture loads near the plate and renders natively without scripts. | Delay or interrupt the index request. Compare cold browser requests before and after. |
+| Engineering notebook | The benchmark pairs 27 insertion records with 27 successful-search records. The chart compares batch times and explains splay rotations. | Compared every height, timing and rotation count to the pinned dashboard/metrics.json at b80db89. An ascending 10,000-key batch recorded 44,112 splay rotations. Each timing represents one run. |
+| CertiVault | Two responsive verification-screen captures show VALID and REVOKED. The decision walkthrough retains all six outcomes. | Checked both crops at desktop and phone sizes and compared the wording to the public verifier. No certificate holder fields appear in either crop. |
+
+### Release checks on 4 December
+
+`npm test -- --workers=4` completed in 3 min 39 s. **306 passed, 0 failed, 0 flaky.** All 30 axe checks passed. Eight planned exclusions are the four mobile-strip checks at non-phone widths. All four ran on the phone profile. Chromium checked layout from 320 through 1920 px. Firefox and WebKit each passed four interaction checks, including work-sample selection, Back, resize and a delayed search request.
+
+During verification, expanded credential rows faded below the required contrast. Removing their reveal animation made them immediately readable. The Firefox phone check also timed out while resizing a blank page before navigation. Creating its context at 390 px fixed startup and preserved the later live resize checks. The test preview stopped after the run.
+
+### Measured on the local preview
+
+| Default homepage | November implementation | December implementation |
+| --- | ---: | ---: |
+| Height at 1440 × 900 | 9,023 px | 6,167 px |
+| Height at 390 × 844 | 13,006 px | 7,154 px |
+| Cold mobile transfer through load and 1.5 seconds of idle | 624,064 bytes | 603,986 bytes |
+| HTML and render-blocking resources | 210,335 bytes | 213,057 bytes |
+
+The December mobile measurements used cold Chromium contexts at 390 × 844, DPR 2, reduced motion, 4× CPU slowdown, 150 ms network latency and 1.6 Mbps download on the uncompressed static server. LCP was 1.79 and 1.82 seconds. Both runs measured zero CLS. The first recorded a 98 ms long task. The second recorded none at or above 50 ms. The gallery capture and search index made no first-screen request. Transfer and default page heights still exceed the design goals.
+
+Desktop and phone captures of the hero, gallery, work samples, labs, research, contact, search benchmark and verifier are in the workspace’s `_qa/archive-december/after/` directory. For review, open a sample on a phone, follow its case link and return, then find the hydroponics record using keyboard search.
+
+## November recovery and implementation matrix
 
 At takeover the branch and remote were at `c9114b9`. The redesigned site, its responsive artwork and its browser suite existed in the working tree. The index and stash were empty. An allowlisted local checkpoint preserved all 84 changed or untracked working files and a manifest of deleted files before edits. It excludes private research, the supplied résumé original outside the checkout, dependencies and QA output.
 
@@ -30,7 +59,7 @@ The earlier QA report recorded 266 passes, two skips and 16 failures. At takeove
 - Applied the latest ledger decisions to the site and downloadable résumé. One paper is published and presented, two are accepted, and the hydroponics patent is granted. Team credits identify the confirmed collaborators. Federated accuracy and unsupported tutor metrics are omitted. The public PDF retains the supplied contact details, education and original profile links. The original supplied file remains outside the checkout.
 - Added the 1200 × 630 social preview and a branded nested 404 with recovery links. The Vercel configuration validates against its published schema and selects `dist/` as static output.
 
-## Release verification
+## November release verification
 
 | Check | Observed result |
 | --- | --- |
@@ -41,7 +70,7 @@ The earlier QA report recorded 266 passes, two skips and 16 failures. At takeove
 | Visual QA | Inspected desktop and phone captures of the hero, gallery, evidence, labs, research and footer, plus the 320 px Kaaran case. Thirteen local captures are in the workspace’s `_qa/interactive-archive/` directory outside the repository. |
 | Performance | In two cold Chromium mobile runs at 390 × 844, 4× CPU slowdown, 150 ms RTT and 1.6 Mbps down, LCP improved from 4.28 / 3.22 s to **2.01 / 2.42 s**. CLS was zero. The static preview served uncompressed assets. HTML and render-blocking CSS fell from 271,442 to 210,609 bytes. |
 
-## Known limits and next action
+## November baseline and launch dependencies
 
 The throttled mobile runs still recorded main-thread tasks of up to 132 ms, above the 50 ms goal. Total first-screen transfer remains above the 300 KB goal on the uncompressed preview. The expanded homepage measured 9,023 px at desktop width and 13,007 px at phone width, above the reporting targets of 5,200 and 6,200 px. Compression and live field performance need measurement on the eventual host.
 
