@@ -28,8 +28,11 @@ Tests that loop over widths internally (overflow at 320/390/768/1024/1440/1920, 
 
 ## What is covered
 
-Each spec file names the source of its contract.
+The Firefox and WebKit smoke projects each reuse one worker to avoid simultaneous engine startups on Windows. Chromium uses the requested worker count.
 
+The specs cover these user paths.
+
+- **`archive.spec.js`** covers the mobile sample picker, restoration on Back and resize, research permalinks, copying references, search while the index loads, retry after a failed request and native disclosures without JavaScript.
 - **`routing.spec.js`** covers audit §7 items 1–6 and 37, and design-system §12.6:
   - direct loads of every page;
   - the `#lab/<key>?…` router;
@@ -47,7 +50,7 @@ Each spec file names the source of its contract.
   - reduced motion.
 - **`notebook.spec.js`** covers audit §3.3–3.5 and items 28–31:
   - the AVL replay table;
-  - all 18 benchmark renders, checked against `assets/tree-benchmarks.js`;
+  - all 27 benchmark renders (height, insertion time and search time), checked against `assets/tree-benchmarks.js`;
   - all 9 RRF tables, recomputed independently;
   - fragments, fallbacks and pinned source commits.
 - **`a11y.spec.js`** covers §14:

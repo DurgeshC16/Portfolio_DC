@@ -64,6 +64,8 @@ module.exports = defineConfig({
     },
     ...['firefox', 'webkit'].map((browserName) => ({
       name: browserName,
+      // Reuse one browser worker for each engine's smoke checks on Windows.
+      workers: 1,
       grep: /@engines/,
       use: { browserName, viewport: { width: 1440, height: 900 } },
     })),

@@ -1,24 +1,27 @@
 const { test, expect } = require('@playwright/test');
 
-test('@engines work samples remain reachable on phones, on Back and after a resize', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('index.html#evidence');
-  const picker = page.getByLabel('Work sample');
-  const tiles = page.locator('[data-sample]:visible');
-  for (const key of ['brief', 'certificate', 'ranking']) {
-    await picker.selectOption(key);
-    await expect(tiles).toHaveCount(1);
-    await expect(tiles).toHaveAttribute('data-sample', key);
-  }
-  await tiles.locator('a.tile__hit').click();
-  await expect(page).toHaveURL(/notebook\.html#retrieval/);
-  await page.goBack();
-  await expect(picker).toHaveValue('ranking');
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(picker).toBeHidden();
-  await expect(tiles).toHaveCount(3);
-  await page.setViewportSize({ width: 320, height: 700 });
-  await expect(tiles).toHaveAttribute('data-sample', 'ranking');
+test.describe('mobile work samples', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('@engines work samples remain reachable on phones, on Back and after a resize', async ({ page }) => {
+    await page.goto('index.html#evidence');
+    const picker = page.getByLabel('Work sample');
+    const tiles = page.locator('[data-sample]:visible');
+    for (const key of ['brief', 'certificate', 'ranking']) {
+      await picker.selectOption(key);
+      await expect(tiles).toHaveCount(1);
+      await expect(tiles).toHaveAttribute('data-sample', key);
+    }
+    await tiles.locator('a.tile__hit').click();
+    await expect(page).toHaveURL(/notebook\.html#retrieval/);
+    await page.goBack();
+    await expect(picker).toHaveValue('ranking');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(picker).toBeHidden();
+    await expect(tiles).toHaveCount(3);
+    await page.setViewportSize({ width: 320, height: 700 });
+    await expect(tiles).toHaveAttribute('data-sample', 'ranking');
+  });
 });
 
 test('a publication link opens its record and copies a source-grounded reference', async ({ page }) => {
