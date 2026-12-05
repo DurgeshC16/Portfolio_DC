@@ -50,6 +50,7 @@ test.describe('AVL insertion replay', () => {
 test.describe('tree benchmark', () => {
   const data = loadDataScript('assets/tree-benchmarks.js', 'treeBenchmarks');
   const workload = { ascending: 'Sorted', descending: 'Reverse Sorted', random: 'Random' };
+  const timingFields = { time: 'batchMs', search: 'searchMs', range: 'rangeMs', delete: 'deleteMs' };
   const READINGS = {
     'ascending/10000/height': 'At 10,000 ascending insertions, the splay tree has one level per key. The AVL tree reaches 14 levels.',
     'random/5000/height': 'After 5,000 random insertions, AVL and red-black reach 15 levels each. Splay reaches 30.',
@@ -58,18 +59,18 @@ test.describe('tree benchmark', () => {
     'ascending/1000/time': 'For 1,000 ascending insertions, Splay recorded the shortest batch time at 0.0318 ms. Each timing comes from a single run.',
   };
 
-  test('data file is the pinned 27-record source (b80db89)', () => {
+  test('data file covers 27 pinned configurations (b80db89)', () => {
     expect(data.records).toHaveLength(27);
     expect(data.revision.startsWith('b80db89')).toBe(true);
     expect(data.source).toContain('/blob/b80db89');
   });
 
-  test('all 27 configurations render the values in tree-benchmarks.js (item 29)', async ({ page }) => {
+  test('all 45 measurement selections render the values in tree-benchmarks.js (item 29)', async ({ page }) => {
     await load(page, NB);
     await waitEnhanced(page);
     for (const order of ['ascending', 'random', 'descending']) {
       for (const size of ['1000', '5000', '10000']) {
-        for (const metric of ['height', 'time', 'search']) {
+        for (const metric of ['height', 'time', 'search', 'range', 'delete']) {
           await page.selectOption('#order', order);
           await page.selectOption('#size', size);
           await page.selectOption('#metric', metric);
@@ -81,8 +82,7 @@ test.describe('tree benchmark', () => {
             const tree = data.trees.find((t) => row.text.toLowerCase().startsWith(t.toLowerCase()));
             expect(tree, `row "${row.text}" names a tree`).toBeTruthy();
             const rec = data.records.find((r) => r.tree === tree && r.workload === workload[order] && r.size === Number(size));
-            const time = metric === 'search' ? rec.searchMs : rec.batchMs;
-            const expected = metric === 'height' ? new Intl.NumberFormat('en-US').format(rec.height) : time.toFixed(4);
+            const expected = metric === 'height' ? new Intl.NumberFormat('en-US').format(rec.height) : rec[timingFields[metric]].toFixed(4);
             expect(row.value, `${key} ${tree}`).toBe(expected);
           }
           const reading = norm(await page.locator('#tree-reading').textContent());
@@ -113,6 +113,44 @@ test.describe('tree benchmark', () => {
     await load(page, NB + '#trees?order=bogus&size=7&metric=time');
     await waitEnhanced(page);
     expect(await vals()).toEqual(['ascending', '10000', 'time']);
+  });
+
+  test('range queries and deletion batches restore the recorded units, bounds and post-deletion heights', async ({ page }) => {
+    await load(page, NB + '#trees?order=ascending&size=10000&metric=range');
+    await expect(page.locator('#tree-reading')).toContainText('2,501 through 7,501, inclusive');
+    await expect(page.locator('#plot-caption')).toContainText('Single range query time in milliseconds');
+    await expect(page.locator('.plot-row strong').last()).toHaveText('0.2896');
+    await page.selectOption('#order', 'descending');
+    await expect(page.locator('#tree-reading')).toContainText('2,500 through 7,500, inclusive');
+    await page.selectOption('#order', 'random');
+    await expect(page.locator('#tree-reading')).toContainText('positions 2,500 and 7,500');
+    await page.selectOption('#order', 'ascending');
+    await page.selectOption('#metric', 'delete');
+    await page.reload();
+    await expect(page.locator('#metric')).toHaveValue('delete');
+    await expect(page.locator('#tree-reading')).toContainText('5,000 removal calls per tree');
+    await expect(page.locator('#tree-reading')).toContainText('splay 16');
+    await expect(page.locator('.plot-row strong').last()).toHaveText('0.2878');
+    await expect(page.locator('#trees-table-cap')).toContainText('Deletion batch time in milliseconds');
+  });
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+    test('the recorded range and delete tables expose all 54 timings', async ({ page }) => {
+      await page.goto(NB + '#trees');
+      await page.getByText('Range queries and deletion batches', { exact: true }).click();
+      const table = page.getByRole('table', { name: 'Recorded times in milliseconds' });
+      await expect(table).toBeVisible();
+      for (const [group, field] of ['rangeMs', 'deleteMs'].entries()) {
+        const rows = table.locator('tbody').nth(group).getByRole('row');
+        await expect(rows).toHaveCount(10);
+        for (const row of (await rows.all()).slice(1)) {
+          const [order, size] = (await row.getByRole('rowheader').innerText()).split(' · ');
+          const records = data.records.filter(r => r.workload === workload[order.toLowerCase()] && r.size === Number(size.replace(',', '')));
+          await expect(row.getByRole('cell')).toHaveText(records.map(r => r[field].toFixed(4)));
+        }
+      }
+    });
   });
 
   test('source links are pinned to b80db89 and 68d0c0a (item 31)', async ({ page }) => {

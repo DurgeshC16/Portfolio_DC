@@ -64,6 +64,13 @@
   /* ================================================================== Entry 02: trees */
   const orders = { ascending: 'Sorted', descending: 'Reverse Sorted', random: 'Random' };
   const rowNames = { AVL: 'AVL', 'Red-Black': 'Red-black', Splay: 'Splay' };
+  const measurements = {
+    height: { field: 'height', label: 'Final height in levels' },
+    time: { field: 'batchMs', label: 'Insertion batch time in milliseconds' },
+    search: { field: 'searchMs', label: 'Search batch time in milliseconds' },
+    range: { field: 'rangeMs', label: 'Single range query time in milliseconds' },
+    delete: { field: 'deleteMs', label: 'Deletion batch time in milliseconds' },
+  };
   const plot = document.querySelector('.nb-plot');
   const plotRows = [...document.querySelectorAll('.plot-row')];
   const plotGrid = document.querySelector('[data-plot-grid]');
@@ -74,9 +81,8 @@
 
   function drawMeasurements() {
     const [order, size, metric] = controls.trees.map((field) => field.value);
-    const search = metric === 'search';
     const timing = metric !== 'height';
-    const readingLabel = search ? 'Search batch time in milliseconds' : timing ? 'Insertion batch time in milliseconds' : 'Final height in levels';
+    const { field, label: readingLabel } = measurements[metric];
     const runs = treeBenchmarks.records.filter(
       (run) => run.workload === orders[order] && run.size === Number(size),
     );
@@ -85,7 +91,6 @@
     const maxPower = timing ? 1 : 4;
     const fractionOf = (value) => (Math.log10(value) - minPower) / (maxPower - minPower);
     const format = (value) => (timing ? value.toFixed(4) : numberFormat.format(value));
-    const field = search ? 'searchMs' : timing ? 'batchMs' : 'height';
     const valueOf = (run) => run[field];
 
     // The highlighted datum: the quickest batch for time, the tallest tree for height.
@@ -143,7 +148,25 @@
     const batch = numberFormat.format(size) + ' ' + order + ' insertions';
     const [avl, redBlack, splay] = runs;
     let reading;
-    if (search) {
+    if (metric === 'range') {
+      const quarter = Number(size) / 4;
+      if (order === 'random') {
+        const first = numberFormat.format(quarter);
+        const third = numberFormat.format(3 * quarter);
+        reading = 'One range query used the keys at input positions ' + first + ' and ' + third +
+          ' (counting from zero). The archive gives the elapsed time but does not record the number of matches.';
+      } else {
+        const offset = order === 'ascending' ? 1 : 0;
+        const low = numberFormat.format(quarter + offset);
+        const high = numberFormat.format(3 * quarter + offset);
+        reading = 'Each tree answered one query for keys ' + low + ' through ' + high + ', inclusive. ' +
+          'That interval contains ' + numberFormat.format(Number(size) / 2 + 1) + ' distinct keys in this ordered input.';
+      }
+    } else if (metric === 'delete') {
+      reading = 'The runner timed ' + numberFormat.format(Number(size) / 2) + ' removal calls per tree in input order. ' +
+        'After the batch, AVL measured ' + avl.deleteHeight + ' levels, red-black ' + redBlack.deleteHeight +
+        ' and splay ' + splay.deleteHeight + '.';
+    } else if (metric === 'search') {
       const lookups = numberFormat.format(size) + ' ' + order + ' lookups';
       const rotations = numberFormat.format(splay.searchRotations);
       const perLookup = (splay.searchRotations / Number(size)).toFixed(2);
