@@ -46,3 +46,14 @@ test('retrying a failed shared lab restores its original settings', async ({ pag
   await expect(page).toHaveURL(/#lab\/tutor\?moves=R30$/);
   await expect(page.locator('#lab-tutor [data-undo]')).toBeEnabled();
 });
+
+test('an uncommon Latin character can still load its original font', async ({ page }) => {
+  const fonts = new Set();
+  page.on('request', req => { if (req.resourceType() === 'font') fonts.add(new URL(req.url()).pathname); });
+  await page.goto('index.html');
+  await page.evaluate(() => document.fonts.ready);
+  expect(fonts.has('/assets/fonts/dm-sans-normal-100_1000-common.woff2')).toBe(true);
+  expect(fonts.has('/assets/fonts/dm-sans-normal-100_1000-latin.woff2')).toBe(false);
+  await page.evaluate(() => document.fonts.load('400 16px "DM Sans"', 'ñ'));
+  expect(fonts.has('/assets/fonts/dm-sans-normal-100_1000-latin.woff2')).toBe(true);
+});
