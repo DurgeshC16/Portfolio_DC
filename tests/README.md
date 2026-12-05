@@ -14,6 +14,12 @@ npx playwright show-report                 # HTML report (playwright-report/)
 
 Results are also written to `test-results/results.json`.
 
+## Measuring startup
+
+Run `npm run perf` for two cold Chromium sessions on the uncompressed local preview at 390 × 844, DPR 2, reduced motion, 4× CPU slowdown, 150 ms latency and 1.6 Mbps download. The report includes transfer bytes, render-blocking bytes, LCP, CLS and the longest task at or above 50 ms. A zero longest-task value means that the observer received no long-task entry. The measurement window ends 1.5 seconds after load and font readiness.
+
+The checked-in common font faces are reproducible with `python scripts/subset_fonts.py` using FontTools 4.63 with WOFF2 support and Brotli 1.2.1. The original Latin and extended faces serve the rest of their existing character ranges.
+
 ## Projects and tags
 
 | Project | Viewport | Runs |
@@ -32,6 +38,7 @@ The Firefox and WebKit smoke projects each reuse one worker to avoid simultaneou
 
 The specs cover these user paths.
 
+- **`lab-loading.spec.js`** checks initial script selection, competing requests, recovery of a failed deep link and the full Latin font fallback.
 - **`archive.spec.js`** covers the mobile sample picker, restoration on Back and resize, research permalinks, copying references, search while the index loads, retry after a failed request and native disclosures without JavaScript.
 - **`routing.spec.js`** covers audit §7 items 1–6 and 37, and design-system §12.6:
   - direct loads of every page;
@@ -50,7 +57,7 @@ The specs cover these user paths.
   - reduced motion.
 - **`notebook.spec.js`** covers audit §3.3–3.5 and items 28–31:
   - the AVL replay table;
-  - all 27 benchmark renders (height, insertion time and search time), checked against `assets/tree-benchmarks.js`;
+  - all 45 benchmark renders (height, insertion time, search time, range query time and deletion time), checked against `assets/tree-benchmarks.js`;
   - all 9 RRF tables, recomputed independently;
   - fragments, fallbacks and pinned source commits.
 - **`a11y.spec.js`** covers §14:

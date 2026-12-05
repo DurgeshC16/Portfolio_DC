@@ -12,13 +12,13 @@ From the repository root, run `npm run serve` with Python 3 available. Open [the
 - [Tree tutor](dist/projects/tutor.html) lets visitors select a node, apply or undo rotations and inspect its balance factor.
 - [Federated learning](dist/projects/federated.html) calculates a weighted model parameter from illustrative client counts.
 - [CertiVault](dist/projects/certivault.html) compares two verifier screen captures and lets visitors trace the checks that determine each verdict.
-- [Engineering notebook](dist/projects/notebook.html) includes seven AVL insertions, 27 paired insertion and search configurations and a reciprocal rank fusion experiment.
+- [Engineering notebook](dist/projects/notebook.html) includes seven AVL insertions, four operations across 27 tree benchmark configurations and a reciprocal rank fusion experiment.
 
 The homepage gallery supports keyboard navigation, dragging and touch scrolling. On phones, the work-sample selector opens a brief, certificate walkthrough or ranking experiment. Research records include authorship, publication status, a permanent link and a copyable reference. Ctrl/Cmd + K searches the archive. The labs and notebook encode selections in the URL. Figures and navigation have reduced-motion and JavaScript-free alternatives.
 
 ## Browser checks
 
-Install the development dependencies and browsers once with `npm ci` and `npx playwright install chromium firefox webkit`. Run `npm test -- --workers=4`. Playwright starts its own local preview. Test reports and screenshots are ignored by Git. [Test coverage](tests/README.md)
+Install the development dependencies and browsers once with `npm ci` and `npx playwright install chromium firefox webkit`. Run `npm test -- --workers=4`. Playwright starts its own local preview. Run `npm run perf` for two cold mobile startup measurements on the local preview. Test reports and screenshots are ignored by Git. [Test coverage](tests/README.md)
 
 ## Release
 

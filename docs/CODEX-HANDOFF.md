@@ -1,8 +1,24 @@
 # Interactive archive handoff
 
-Branch `redesign/interactive-archive` · [PR #1](https://github.com/DurgeshC16/Portfolio_DC/pull/1) into `main` · updated 4 December 2026
+Branch `redesign/interactive-archive` · [PR #1](https://github.com/DurgeshC16/Portfolio_DC/pull/1) into `main` · updated 5 December 2026
 
-## December continuation
+## 5 December update
+
+- **Benchmark notebook.** Range and deletion are now available in the chart, accessible tables, shareable URLs and command palette. The chart distinguishes one range query from a batch of N/2 removal calls. All 108 operation records match the pinned C++ data at `b80db89`. Random range result counts are unavailable in the source.
+- **Lab loading.** Case studies request only their own lab. The homepage opens with Kaaran and fetches the rotation or averaging code on focus, pointer entry or selection. A failed shared lab can be retried with the same URL settings. A late response respects a newer selection.
+- **Typography.** The five common WOFF2 faces were generated from the existing fonts. Their glyph advances and vertical metrics match the originals. Disjoint Unicode ranges prevent duplicate downloads on slow connections. The full Latin and extended fonts still serve other characters, including accented search input.
+
+### Verification
+
+`npm test -- --workers=4` completed on 5 December in 4 min 13 s. **313 passed, 0 failed, 0 flaky.** The eight desktop and tablet exclusions cover phone-only gestures. All 30 axe checks passed. The suite covers 45 benchmark selections, source-table access without JavaScript, failed lab requests, competing selections, layout at six widths and uncommon-character font fallback. The separate `npm run perf` check passed. Visual review covered the new notebook modes on desktop and phone.
+
+### Cold mobile profile
+
+On the same uncompressed local preview, transfer fell from **603,986 to 541,726 bytes** (10.3%). HTML and render-blocking resources increased from 213,057 to 215,854 bytes. Two isolated cold sessions measured LCP at 1.73 and 1.76 seconds, zero CLS and no long-task entries at or above 50 ms. `npm run perf` repeats the scenario using the 4 December settings below. The 300 KB transfer goal and measurements on the eventual host remain outstanding.
+
+Desktop and phone captures of the hero, the two new benchmark selections and the restored tutor are in `_qa/dec5/visual/` outside the repository. To review the new evidence, search for “range” or “removing keys” in the command palette, then change the input order.
+
+## 4 December continuation
 
 | Component | Change | Verification |
 | --- | --- | --- |

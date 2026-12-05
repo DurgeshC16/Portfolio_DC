@@ -124,4 +124,4 @@ These are possible extensions to the existing implementation.
 - [ ] **Case studies.** Both featured case studies exist. Add a verified account of individual technical responsibilities when supplied.
 - [x] **CertiVault visuals.** The evaluation chapter shows the verifier’s VALID and REVOKED interfaces. The diagrams still explain key pinning and decision order.
 - [ ] **Federated results.** Add a results chart only if real per-round metrics are supplied.
-- [x] **Notebook search measurements.** Paired 27 insertion records with 27 search records from the pinned benchmark. The method and single-run limitation appear beside the plot. Delete and range measurements remain optional extensions.
+- [x] **Notebook search measurements.** Paired 27 insertion records with 27 search records from the pinned benchmark. The method and single-run limitation appear beside the plot. The 5 December extension also includes one range query and one deletion batch for each configuration, with the operation order, timing scope and recorded post-deletion height.
