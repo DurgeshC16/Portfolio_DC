@@ -2,11 +2,10 @@
    Contracts (audit-code.md §2.1): #lab/<key>[?params] in the address bar (replaceState, no new
    history entries); the home .study-link and the case-page crumb carry the same fragment so a
    round trip restores the lab; modified clicks on the picker fall through to the case page.
-   Everything lives in this IIFE: no globals (the lab factories come from experiments.js). */
+   Everything lives in this IIFE: no globals (each lab script provides its own factory). */
 (function () {
   'use strict';
   var html = document.documentElement;
-  html.classList.add('enhanced');
 
   /* ---------- Federated case page: "Follow one training round" stepper ---------- */
   var training = document.querySelector('[data-training]');
@@ -29,15 +28,44 @@
   var panels = [].slice.call(document.querySelectorAll('[data-lab]'));
   if (!panels.length) return;
   var selectors = [].slice.call(document.querySelectorAll('[data-project]'));
-  var factories = {
-    kaaran: typeof evidenceLab === 'function' && typeof kaaranEvidence !== 'undefined' ? evidenceLab : null,
-    tutor: typeof rotationLab === 'function' ? rotationLab : null,
-    federated: typeof averagingLab === 'function' ? averagingLab : null,
-  };
+  var factoryNames = { kaaran: 'evidenceLab', tutor: 'rotationLab', federated: 'averagingLab' };
+  var pendingScripts = new Map();
+  var intent = 0;
   var instances = new Map();
   var current = panels[0].dataset.lab;
   var live = document.querySelector('[data-bench-live]');
   var names = { kaaran: 'Kaaran evidence explorer', tutor: 'Tree rotation bench', federated: 'Federated averaging bench' };
+
+  function factory(key) {
+    if (key === 'kaaran' && typeof kaaranEvidence === 'undefined') return null;
+    return window[factoryNames[key]];
+  }
+
+  function loadFactory(link) {
+    var key = link.dataset.project;
+    if (pendingScripts.has(key)) return pendingScripts.get(key);
+    var script = document.createElement('script');
+    script.src = link.dataset.labSrc;
+    var request = new Promise(function (resolve, reject) {
+      script.onload = function () {
+        if (typeof factory(key) === 'function') resolve();
+        else reject(new Error('Missing lab'));
+      };
+      script.onerror = reject;
+    }).finally(function () {
+      pendingScripts.delete(key);
+      script.remove();
+    });
+    pendingScripts.set(key, request);
+    document.head.appendChild(script);
+    return request;
+  }
+
+  function feedback(text, visible) {
+    if (!live) return;
+    live.classList.toggle('vh', !visible);
+    live.textContent = text;
+  }
 
   function reduced() {
     return !!(window.DC && DC.prefs && DC.prefs.reduce) || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -71,7 +99,8 @@
   }
   function display(key, restoredParams, announce) {
     var panel = panels.find(function (item) { return item.dataset.lab === key; });
-    if (!panel || !factories[key]) return false;
+    var createLab = factory(key);
+    if (!panel || typeof createLab !== 'function') return false;
     var switching = current !== key || panel.hidden;
     current = key;
     panels.forEach(function (item) { item.hidden = item !== panel; });
@@ -80,7 +109,7 @@
       else item.removeAttribute('aria-current');
     });
     var firstVisit = !instances.has(key);
-    if (firstVisit) instances.set(key, factories[key](panel, function () { remember(key); }));
+    if (firstVisit) instances.set(key, createLab(panel, function () { remember(key); }));
     if (firstVisit || restoredParams) instances.get(key).restore(restoredParams || new URLSearchParams());
     updateLinks(key);
     if (switching && announce) {
@@ -128,28 +157,73 @@
     if (!route || !panels.some(function (item) { return item.dataset.lab === route[1]; })) return null;
     return { key: route[1], params: new URLSearchParams(route[2] || '') };
   }
+  // A slow download must never override a more recent choice, a fragment jump or Back.
+  function selectLab(key, params, announce, afterDisplay) {
+    var requestId = ++intent;
+    var originHash = location.hash;
+    function stillSelected() {
+      if (requestId !== intent) return false;
+      if (originHash === location.hash) return true;
+      feedback('', false);
+      html.classList.add('enhanced');
+      return false;
+    }
+    function ready() {
+      if (!stillSelected()) return;
+      feedback('', false);
+      if (display(key, params, announce)) afterDisplay();
+      html.classList.add('enhanced');
+    }
+    if (typeof factory(key) === 'function') { ready(); return; }
+
+    var link = selectors.find(function (item) { return item.dataset.project === key && item.dataset.labSrc; });
+    if (!link) { html.classList.add('enhanced'); return; }
+    if (!instances.has(current)) display(current);
+    feedback('Loading ' + names[key] + '…', true);
+    loadFactory(link).then(ready, function () {
+      if (!stillSelected()) return;
+      feedback(names[key] + ' could not load. Select it again to retry.', true);
+      html.classList.add('enhanced');
+    });
+  }
+
   function restoreRoute(announce) {
     var route = parseRoute();
-    if (!route || !display(route.key, route.params, announce)) return false;
-    // Drop invalid or ignored params from the address bar so a shared link matches the screen.
-    var canonical = fragment(route.key);
-    if (decoded(location.hash) !== decoded(canonical)) replaceHash(canonical);
+    if (!route) {
+      intent++;
+      feedback('', false);
+      if (instances.size) html.classList.add('enhanced');
+      return false;
+    }
+    selectLab(route.key, route.params, announce, function () {
+      var canonical = fragment(route.key);
+      if (decoded(location.hash) !== decoded(canonical)) replaceHash(canonical);
+    });
     return true;
   }
 
   selectors.forEach(function (item) {
+    var key = item.dataset.project;
+    function warm() {
+      if (item.dataset.labSrc && typeof factory(key) !== 'function') loadFactory(item).catch(function () {});
+    }
+    item.addEventListener('pointerenter', warm);
+    item.addEventListener('focus', warm);
     item.addEventListener('click', function (event) {
       if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      if (!factories[item.dataset.project]) return;
       event.preventDefault();
-      display(item.dataset.project, null, true);
-      remember(item.dataset.project);
+      var route = parseRoute();
+      // Retrying a shared link preserves its requested experiment settings.
+      var params = route && route.key === key && !instances.has(key) ? route.params : null;
+      selectLab(key, params, true, function () { remember(key); });
     });
   });
 
   if (restoreRoute(false)) settle();
-  else display(current);
-
+  else {
+    display(current);
+    html.classList.add('enhanced');
+  }
   addEventListener('hashchange', function () {
     if (restoreRoute(true)) align(true);
   });

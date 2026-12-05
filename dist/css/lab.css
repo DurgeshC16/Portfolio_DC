@@ -10,6 +10,7 @@
 /* ---------- Section frames ---------- */
 .bench-home { position: relative; }
 .bench-home .section-head { margin-bottom: var(--s-block); }
+[data-bench-live]:not(.vh) { margin-block: var(--s-3); color: var(--fg); font: 500 var(--t-small)/var(--lh-small) var(--f-sans); }
 .bench-home__more { margin-top: var(--s-6); }
 
 .case-bench .bench-case__head { row-gap: var(--s-4); margin-bottom: var(--s-7); }

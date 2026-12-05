@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="css/gallery.css">
     <script src="js/core.js" defer></script>
     <script src="assets/kaaran-evidence.js" defer></script>
-    <script src="experiments.js" defer></script>
+    <script src="js/lab-kaaran.js" defer></script>
     <script src="site.js" defer></script>
     <script src="js/hero-truss.js" defer></script>
     <script src="js/gallery.js" defer></script>
@@ -630,7 +630,7 @@
         <div class="wrap bench-home__wrap">
           <div class="showcase" id="showcase">
             <nav class="bench-picker" aria-label="Select a project">
-              <a href="projects/kaaran.html#experiment" data-project="kaaran" aria-controls="lab-kaaran" aria-current="true"><span class="bench-picker__no">01</span><span class="bench-picker__name">Kaaran</span><span class="bench-picker__kind">Evidence explorer</span></a><a href="projects/tutor.html#experiment" data-project="tutor" aria-controls="lab-tutor"><span class="bench-picker__no">02</span><span class="bench-picker__name">Tree tutor</span><span class="bench-picker__kind">Rotation bench</span></a><a href="projects/federated.html#experiment" data-project="federated" aria-controls="lab-federated"><span class="bench-picker__no">03</span><span class="bench-picker__name">Federated learning</span><span class="bench-picker__kind">Averaging bench</span></a>
+              <a href="projects/kaaran.html#experiment" data-project="kaaran" aria-controls="lab-kaaran" aria-current="true"><span class="bench-picker__no">01</span><span class="bench-picker__name">Kaaran</span><span class="bench-picker__kind">Evidence explorer</span></a><a href="projects/tutor.html#experiment" data-project="tutor" data-lab-src="js/lab-tutor.js" aria-controls="lab-tutor"><span class="bench-picker__no">02</span><span class="bench-picker__name">Tree tutor</span><span class="bench-picker__kind">Rotation bench</span></a><a href="projects/federated.html#experiment" data-project="federated" data-lab-src="js/lab-federated.js" aria-controls="lab-federated"><span class="bench-picker__no">03</span><span class="bench-picker__name">Federated learning</span><span class="bench-picker__kind">Averaging bench</span></a>
             </nav>
             <p class="vh" aria-live="polite" data-bench-live></p>
             <article class="lab bench bench--kaaran" data-lab="kaaran" id="lab-kaaran" aria-labelledby="lab-kaaran-title">

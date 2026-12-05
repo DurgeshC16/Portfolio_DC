@@ -96,7 +96,7 @@ test('internal links: every href/src/srcset/url()/sprite reference in dist resol
   const problems = [];
   for (const f of htmlFiles) {
     const html = readDoc(f);
-    const attr = /\s(href|src|poster|data-src|xlink:href|action)=["']([^"']*)["']/gi; let m;
+    const attr = /\s(href|src|poster|data-src|data-lab-src|xlink:href|action)=["']([^"']*)["']/gi; let m;
     while ((m = attr.exec(html))) checkRef(f, m[2], m[1], problems);
     const srcset = /\s(?:srcset|imagesrcset)=["']([^"']*)["']/gi;
     while ((m = srcset.exec(html))) for (const c of m[1].split(',')) checkRef(f, c.trim().split(/\s+/)[0], 'srcset', problems);
