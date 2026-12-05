@@ -1,0 +1,16 @@
+{
+  "name": "durgesh-portfolio",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Durgesh Chaudhari's interactive engineering portfolio. Static site in dist/; no build step.",
+  "scripts": {
+    "serve": "python tests/serve.py 8000 dist",
+    "test": "playwright test",
+    "perf": "playwright test tests/startup.spec.js --project=desktop --workers=1 --reporter=list --output=test-results/startup"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.64.1"
+  }
+}
